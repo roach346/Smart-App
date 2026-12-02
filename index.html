@@ -19,6 +19,10 @@
       --error-text: #8a1f1f;
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
     * {
       box-sizing: border-box;
     }
@@ -300,7 +304,6 @@
     var params = new URLSearchParams(location.search);
     var cameBackFromAuth = params.has("code") || params.has("error") || params.has("state");
 
-    // Show loading banner immediately if returning from the SMART authorization redirect
     if (cameBackFromAuth) {
       document.getElementById("signed-out").hidden = true;
       document.getElementById("loading").hidden = false;
@@ -589,7 +592,6 @@
      * Student sees: "systolic/diastolic unit" (e.g., "118/76 mmHg"), or "Not recorded" if missing.
      */
     function buildBloodPressureRow(observations) {
-      // 1. Prefer Blood Pressure panel (85354-9) with systolic & diastolic components
       var panel = findMostRecentByCode(observations, TARGET_CODES.BP_PANEL);
       if (panel && Array.isArray(panel.component)) {
         var sysComp = null;
@@ -616,7 +618,6 @@
         }
       }
 
-      // 2. Fallback to separate systolic (8480-6) and diastolic (8462-4) observations
       var latestSys = findMostRecentByCode(observations, TARGET_CODES.BP_SYSTOLIC);
       var latestDia = findMostRecentByCode(observations, TARGET_CODES.BP_DIASTOLIC);
       var sysQty = latestSys && latestSys.valueQuantity;
